@@ -12,7 +12,7 @@ The 44.8 percentage point advantage in this screenshot combines changes to learn
 
 ## Offline use
 
-Download [index.html](https://github.com/kimphuctran/ai-sovereignty-lab/raw/refs/heads/master/index.html) and open it in a browser. The simulation runs offline in English and Vietnamese. No installation, data collection or external libraries are required.
+Download [index.html](https://github.com/kimphuctran/ai-sovereignty-lab/raw/refs/heads/master/index.html) and open it in a browser. The lab opens in English. Use the language menu to switch between English, Français, Tiếng Việt and Nederlands at any time. The scenario, sliders, chart and month stay in place. The same four languages work offline. CSV column names remain in English for reproducibility. No installation, data collection or external libraries are required.
 
 ## Try three experiments
 
@@ -40,6 +40,7 @@ Edit model.js for equations, ui.js for scenarios or template.html for layout. Ru
 
     python3 build.py
     node test.js
+    node test-ui.js
 
 The build embeds both scripts in index.html. The tests cover the closed form, identical profiles, blocked stages and 128 boundary combinations.
 
