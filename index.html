@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Sovereignty Lab · Kim Phuc Tran</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#132e35;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header{width:min(1200px,94%);margin:auto}header,.row,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:18px 0;border-bottom:1px solid #ccd7d3}header b{font-size:17px;letter-spacing:-.4px}header b:before{content:'◈';color:#00786e;font-size:26px;margin-right:10px;vertical-align:middle}button,select{cursor:pointer;background:white;color:inherit;border:1px solid #c9d6d3;border-radius:8px;font:600 13px system-ui;padding:9px 13px}button:hover,select:hover{border-color:#008776}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #efae4c}h1{font:normal clamp(36px,4vw,58px)/1.08 Georgia,serif;letter-spacing:-1.6px;margin:10px 0}p{margin:6px 0}small,.sub{color:#50696c;font-size:13px}.eyebrow{font-weight:750;font-size:11px;text-transform:uppercase;letter-spacing:1.55px;color:#007669}.intro{margin:28px 0 22px}.intro p{max-width:760px}.grid{display:grid;grid-template-columns:335px 1fr;gap:18px}.panel{background:#fff;border:1px solid #dce5e1;border-radius:16px;padding:21px;min-width:0}h2{font-size:19px;margin:0;letter-spacing:-.45px}aside select{width:100%;margin:12px 0 4px}label{display:block;margin:15px 0 0;font-size:14px;font-weight:650}label small{display:block;font-weight:400;font-size:12px}output{color:#00766a;font-weight:750;white-space:nowrap}input{width:100%;margin:7px 0 0;accent-color:#008579;cursor:pointer;height:14px}hr{border:none;border-top:1px solid #dce5e1;margin:18px 0}.right{min-width:0;display:grid;gap:16px;align-content:start}.hero{background:#103b40;color:white;border:0;padding:22px 24px}.hero .eyebrow{color:#95e6ce}.hero small{color:#c3dad7}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:10px 0}.metrics>div+div{border-left:1px solid #416165;padding-left:17px}.num{font:normal clamp(27px,3.4vw,46px) Georgia,serif;display:block}.mint{color:#91f1ce}.gold{color:#ffcb86}.hero p{font-size:14px;margin:12px 0 0;border-top:1px solid #416165;padding-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin:12px 0 0}.legend span:before{content:'';display:inline-block;width:19px;border-top:3px solid #008276;vertical-align:middle;margin-right:6px}.legend span+span:before{border-top:3px dashed #bb6919}svg{display:block;width:100%;overflow:visible}.chart{position:relative}#time{margin:0;flex:1;min-width:50px}.play{background:#e2f5ee;color:#006a5d;border:none}.stage{display:grid;grid-template-columns:155px 1fr 60px;align-items:center;gap:12px;margin:13px 0;font-size:13px}.bar{height:13px;border-radius:4px;background:#eff3f2;position:relative}.fill{height:100%;background:#008276;border-radius:4px;transition:width .18s}.mark{position:absolute;height:19px;border-left:3px solid #bc6a18;top:-3px}.stage strong{text-align:right}.note{background:#eaf6f0;border-left:3px solid #008276;padding:11px 14px;font-size:13px;margin-top:16px}.actions{display:flex;flex-wrap:wrap;gap:8px}summary{cursor:pointer;font-weight:700}details{margin-top:16px}details p{max-width:970px;margin:12px 0}code{font-size:14px;background:#e8f1ee;display:block;padding:12px;white-space:normal}footer{margin:22px 0 35px;font-size:13px}a{color:#006e64}#scenario{max-width:100%}.wrap{flex-wrap:wrap}#stamp{white-space:nowrap;font-size:13px}#scenarioNote{min-height:38px}.muted{color:#48676b}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#controls,#common{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#scenarioNote{min-height:0}.panel{padding:16px}.intro{margin:18px 0}.intro p{font-size:14px}.stage{grid-template-columns:115px 1fr 51px;gap:6px}.metrics>div+div{padding-left:8px}.metrics{gap:5px}.metrics small{font-size:11px}.row{flex-wrap:wrap}header b{font-size:15px}}@media(max-width:460px){#controls,#common{grid-template-columns:1fr}label{margin-top:10px}.num{font-size:24px}button,select{font-size:12px;padding:8px}h2{font-size:17px}.stage{font-size:12px}.metrics>div{min-width:0}}@media print{body{background:white}.grid{display:block}.panel{break-inside:avoid;margin-bottom:12px}button{display:none}.hero{print-color-adjust:exact}input{display:none}}
+</style>
+<header><b>AI Sovereignty Lab</b><div class="actions"><button id="lang">Tiếng Việt</button><button id="csv">↓ CSV</button></div></header>
+<main><div class="intro"><div class="eyebrow" id="kicker"></div><h1 id="question"></h1><p id="lead"></p></div>
+<div class="grid"><aside class="panel"><div class="row"><h2 id="conditions"></h2><button id="reset">↺</button></div><select id="scenario" aria-label="Scenario"></select><p class="sub" id="scenarioNote"></p><div id="controls"></div><hr><div class="eyebrow" id="commonTitle"></div><div id="common"></div><hr><button id="equal"></button></aside>
+<div class="right"><section class="panel hero"><div class="eyebrow" id="result"></div><div id="metrics" class="metrics" aria-live="polite"></div><p id="lesson"></p></section>
+<section class="panel"><div class="row"><h2 id="chartTitle"></h2><select id="mode" aria-label="Chart"></select></div><div class="legend" id="legend"></div><div id="chart" class="chart"></div><div class="pair"><button class="play" id="play">▶</button><input id="time" type="range" min="0" max="24" value="18" aria-label="Month"><b id="stamp"></b></div><p id="balance" class="sub"></p></section>
+<section class="panel"><h2 id="path"></h2><p class="sub" id="hint"></p><div id="bars"></div><div class="note" id="advice"></div></section></div></div>
+<details class="panel"><summary id="method"></summary><div id="explain"></div></details>
+<footer>Kim Phuc Tran · <a href="https://arxiv.org/abs/2606.00729" target="_blank" rel="noopener">Who Can Change Course? An Integrative Review of AI Sovereignty and Collective Learning Capacity</a> · AI &amp; Society, in press · <span id="disclaimer"></span></footer></main>
+<script>
+// One step = one month. C is an expected count of independently usable procedures.
+function simulate(p, months=24) {
+  const [retain,share,voice,authority,fallback,input,loss]=p;
+  let c=4;
+  return Array.from({length:months+1},(_,m)=>{
+    const lost=m?c*loss/100:0, gained=m?input*retain*share/10000:0;
+    c+=gained-lost;
+    // A Poisson coverage assumption, then conditional passage through each gate.
+    const detection=-Math.expm1(-c/12);
+    const stages=[detection]; for(const rate of [voice,authority,fallback]) stages.push(stages.at(-1)*(rate/100));
+    return {m,c,gained,lost,stages,success:stages[3]};
+  });
+}
+const reference=[50,50,65,70,65,4,5];
+function compare(p) {return [simulate(p),simulate([...reference.slice(0,5),...p.slice(5)])]}
+if(typeof module!=='undefined')module.exports={simulate,compare,reference};
+
+const $=s=>document.getElementById(s), t=(en,vi)=>v?vi:en;
+let v=false,choice=0,p,clock=null;
+const presets=[[80,85,90,90,85,4,5],[80,85,90,95,0,4,5],[80,85,90,0,95,4,5],[85,15,90,90,85,4,5],[80,85,0,90,85,4,5],[80,85,65,70,65,4,5],reference];
+const pct=x=>(100*x).toFixed(1)+'%',fmt=x=>x.toFixed(1),put=(id,val)=>$(id).textContent=val;
+function labels(){return t(['Recognise and retain','Share across institutions','Protect challenges','Authorise correction','Keep a viable fallback','New opportunities','Capability loss'],['Nhận diện và lưu giữ','Chia sẻ liên tổ chức','Bảo vệ quyền phản biện','Thẩm quyền sửa đổi','Phương án thay thế khả thi','Cơ hội học mới','Hao hụt năng lực'])}
+function drawUI(){
+ document.documentElement.lang=v?'vi':'en';
+ put('lang',t('Tiếng Việt','English'));
+ put('kicker',t('Hospital network  /  Procurement stress test  ·  Illustrative model','Mạng lưới bệnh viện  /  Thử nghiệm tình huống  ·  Mô hình minh họa'));
+ put('question',t('Who can change course?','Ai có thể đổi hướng?'));
+ put('lead',t('A software update causes an AI system to miss urgent referrals. Two hospital networks start with the same resources. Which can detect the problem and switch safely within 30 days?','Sau khi cập nhật, AI bỏ sót các ca chuyển tuyến khẩn cấp. Hai mạng lưới bệnh viện có cùng nguồn lực ban đầu. Bên nào có thể phát hiện vấn đề và chuyển sang phương án an toàn trong 30 ngày?'));
+ put('conditions',t('Collective learning','Học hỏi tập thể'));put('reset',t('↺ Reset','↺ Đặt lại'));
+ put('commonTitle',t('Shared inputs · both networks','Điều kiện chung cho hai mạng lưới'));
+ put('equal',t('Match the reference settings','Đặt bằng mạng lưới đối chứng'));
+ const names=t(['Coordinated learning','Authority without a fallback','Fallback without authority','Isolated teams','Unprotected challenge','Retention and sharing only','Reference network','Custom experiment'],['Học hỏi có phối hợp','Có quyền nhưng thiếu phương án','Có phương án nhưng thiếu thẩm quyền','Các nhóm biệt lập','Phản biện không được bảo vệ','Chỉ tăng lưu giữ và chia sẻ','Mạng lưới đối chứng','Tự điều chỉnh']);
+ $('scenario').innerHTML=names.map((s,i)=>'<option '+(i===presets.length?'disabled':'')+'>'+s+'</option>').join('');
+ const notes=t(['Share of learning opportunities documented for reuse.','Share of documented methods other sites can use.','Chance that a valid concern reaches formal review.','Chance that a reviewed concern leads to a binding decision.','Chance that an approved switch can be carried out safely.','Candidate evaluation procedures per month.','Monthly share lost through turnover or obsolescence.'],['Tỷ lệ cơ hội được ghi lại để tái sử dụng.','Tỷ lệ phương pháp đã lưu mà nơi khác sử dụng được.','Xác suất phản biện có căn cứ được xem xét chính thức.','Xác suất xem xét dẫn đến quyết định có hiệu lực.','Xác suất thực hiện an toàn việc chuyển đổi đã duyệt.','Số quy trình đánh giá tiềm năng mỗi tháng.','Tỷ lệ mất đi mỗi tháng do thay người hoặc lỗi thời.']);
+ $('controls').innerHTML=$('common').innerHTML='';
+ labels().forEach((name,i)=>{$(i<5?'controls':'common').insertAdjacentHTML('beforeend','<label><span class="pair">'+name+'<output id="o'+i+'"></output></span><input aria-label="'+name+'" type="range" min="0" max="'+(i===5?12:i===6?25:100)+'" step="1" id="r'+i+'"><small>'+notes[i]+'</small></label>');$('r'+i).oninput=e=>{p[i]=+e.target.value;choice=presets.length;render()}});
+ const mode=Math.max(0,$('mode').selectedIndex);
+ $('mode').innerHTML=t('<option>Usable procedures</option><option>Safe switch (%)</option>','<option>Quy trình dùng được</option><option>Chuyển an toàn (%)</option>');$('mode').selectedIndex=mode;
+ $('legend').innerHTML='<span>'+t('Your network','Mạng lưới của bạn')+'</span><span>'+t('Reference network','Mạng lưới đối chứng')+'</span>';
+ put('path',t('From evidence to action','Từ bằng chứng tới hành động'));put('hint',t('Expected cases reaching each stage per 100 incidents. Amber marks show the reference.','Số ca kỳ vọng qua từng bước trên 100 sự cố. Vạch vàng là kết quả đối chứng.'));
+ put('method',t('Model, assumptions and limits','Mô hình, giả định và giới hạn'));
+ put('disclaimer',t('Synthetic scenarios only','Chỉ sử dụng tình huống giả lập'));
+ $('explain').innerHTML=t(
+ '<p>The review proposes five institutional conditions and a candidate capability balance (sections 4.2 and equation 2). The hospital examples motivate this experiment. All numerical rules below are illustrative extensions. No parameter was estimated from hospital or national data.</p>',
+ '<p>Bài tổng quan đề xuất năm điều kiện thể chế và phương trình cân bằng năng lực (mục 4.2 và phương trình 2). Hai ví dụ bệnh viện gợi ý cho mô phỏng này. Các quy tắc định lượng sau là phần mở rộng minh họa. Không có tham số nào được ước lượng từ dữ liệu bệnh viện hay quốc gia.</p>')+
+ '<code>C₀ = 4 &nbsp; · &nbsp; χ = r × s &nbsp; · &nbsp; Cₘ₊₁ = (1 − δ) Cₘ + I χ<br>P = (1 − exp(−Cₘ / 12)) × q × a × f</code>'+
+ t('<p>C is the expected stock of procedures the network can use independently. Each month I opportunities are retained at rate r and shared at rate s. A fraction δ of the previous stock expires. The reference uses r = s = 50%, q = 65%, a = 70%, f = 65%. Both networks share I and δ.</p><p>At the selected month a single incident occurs. Assume the number of applicable procedures is Poisson with mean C/12. At least one detects the issue. Protected review q, binding authority a and feasible execution f are successive conditional probabilities within the response window. The 12-procedure scale and 30-day window are assumptions. The comparison tests mechanisms, not national rankings, clinical safety or causal effects. A justified decision to stay is outside this scenario.</p>',
+ '<p>C là số quy trình kỳ vọng mà mạng lưới tự sử dụng được. Mỗi tháng có I cơ hội, tỷ lệ lưu giữ r và chia sẻ s. Tỷ lệ δ của số quy trình cũ mất đi. Đối chứng cố định r = s = 50%, q = 65%, a = 70%, f = 65%. Hai bên dùng chung I và δ.</p><p>Một sự cố xảy ra ở tháng được chọn. Giả định số quy trình phù hợp có phân phối Poisson với trung bình C/12. Có ít nhất một quy trình phù hợp là phát hiện được sự cố. Phản biện được bảo vệ q, thẩm quyền a và khả năng thực hiện f là các xác suất có điều kiện kế tiếp trong thời hạn xử lý. Hệ số 12 và thời hạn 30 ngày là giả định. Không dùng để xếp hạng quốc gia, đánh giá an toàn lâm sàng hoặc suy luận nhân quả. Mô hình không xét trường hợp giữ nguyên hệ thống là hợp lý.</p>');
+ render();
+}
+function graph(series,m){
+ const prob=$('mode').selectedIndex===1,get=r=>prob?r.success*100:r.c,W=$('chart').clientWidth||660,H=W<480?190:222,L=37,R=W-19,B=H-30,X=i=>L+(R-L)*i/24,top=prob?100:Math.max(4,Math.ceil(Math.max(...series.flat().map(get))/4)*4),Y=n=>B-(B-17)*n/top;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+$('chartTitle').textContent+'" font-size="11" fill="#546b71">';
+ for(let j=0;j<=4;j++){let h=Y(top*j/4);s+='<path stroke="#e0e8e5" d="M'+L+' '+h+'H'+R+'"/><text x="'+(L-8)+'" y="'+(h+4)+'" text-anchor="end">'+top*j/4+'</text>'}
+ for(let i=0;i<=24;i+=4)s+='<text x="'+X(i)+'" y="'+(B+19)+'" text-anchor="middle">'+i+'</text>';
+ s+='<rect x="'+X(m)+'" y="12" width="'+(R-X(m))+'" height="'+(B-12)+'" fill="#edf1f0" opacity=".58"/><path stroke="#698087" d="M'+X(m)+' 12V'+B+'"/>';
+ series.forEach((g,k)=>{let color=k?'#b96312':'#008276',d=g.map((r,i)=>(i?'L':'M')+X(i)+' '+Y(get(r))).join('');if(!k)s+='<path fill="#008276" opacity=".07" d="'+d+'V'+B+'H'+L+'Z"/>';s+='<path d="'+d+'" stroke="'+color+'" stroke-width="3" '+(k?'stroke-dasharray="6 5"':'')+' fill="none"/><circle cx="'+X(m)+'" cy="'+Y(get(g[m]))+'" r="'+(k?4:6)+'" fill="'+color+'" stroke="white" stroke-width="1.5"/>'});
+ $('chart').innerHTML=s+'</svg>'; $('chart').onclick=e=>{$('time').value=Math.round((e.clientX-$('chart').getBoundingClientRect().left-L)*24/(R-L));render()};
+}
+function render(){
+ const m=+$('time').value, data=compare(p),r=data[0][m],b=data[1][m],diff=(r.success-b.success)*100;
+ $('scenario').selectedIndex=choice;
+ put('scenarioNote',t('Change one condition at a time. Both networks face the same incident.','Thử thay đổi từng điều kiện. Hai mạng lưới đối mặt cùng một sự cố.'));
+ p.forEach((x,i)=>{$('r'+i).value=x;put('o'+i,x+(i===5?'':'%'))});
+ put('result',t('Safe switch within 30 days · incident in month ','Chuyển an toàn trong 30 ngày · sự cố tháng ')+m);
+ $('metrics').innerHTML=[['mint',pct(r.success),t('Your network','Của bạn')],['gold',pct(b.success),t('Reference','Đối chứng')],['',(diff>0?'+':'')+fmt(diff),t('Percentage points','Điểm phần trăm')]].map(([c,n,l])=>'<div><span class="num '+c+'">'+n+'</span><small>'+l+'</small></div>').join('');
+ const block=[2,3,4].filter(i=>p[i]===0);
+ put('lesson',block.length?t('The network retains '+fmt(r.c)+' procedures, but the response stops here: ','Mạng lưới giữ được '+fmt(r.c)+' quy trình, nhưng không thể vượt qua bước ')+block.map(i=>labels()[i]).join(' / ')+'.':t('From the same '+p[5]+' monthly opportunities, your network converts '+pct(p[0]*p[1]/10000)+' into shared procedures. The reference converts 25%.','Với cùng '+p[5]+' cơ hội mỗi tháng, mạng lưới của bạn chuyển '+pct(p[0]*p[1]/10000)+' thành quy trình dùng chung. Đối chứng chuyển được 25%.'));
+ put('chartTitle',$('mode').selectedIndex?t('Chance of a safe switch','Xác suất chuyển an toàn'):t('Retained capability','Năng lực tích lũy'));
+ put('stamp',t('Month ','Tháng ')+m+' / 24');put('play',clock?t('Ⅱ Pause','Ⅱ Dừng'):t('▶ Play','▶ Chạy'));graph(data,m);
+ put('balance',t('Usable procedures: ','Quy trình dùng được: ')+fmt(r.c)+t(' vs ',' so với ')+fmt(b.c)+t(' in the reference. This month: +',' ở đối chứng. Tháng này: +')+fmt(r.gained)+t(' gained, −',' tích lũy, −')+fmt(r.lost)+t(' lost.',' hao hụt.'));
+ $('bars').innerHTML=t(['Issue detected','Challenge heard','Action authorised','Fallback activated'],['Phát hiện','Phản biện','Phê duyệt','Chuyển an toàn']).map((s,i)=>'<div class="stage"><span>'+s+'</span><div class="bar"><div class="fill" style="width:'+100*r.stages[i]+'%"></div><div class="mark" style="left:'+100*b.stages[i]+'%"></div></div><strong>'+fmt(r.stages[i]*100)+'</strong></div>').join('');
+ const tests=p.slice(0,5).map((x,i)=>{let q=p.slice();q[i]=Math.min(100,x+10);return [(simulate(q)[m].success-r.success)*100,i,q[i]]}).sort((x,y)=>y[0]-x[0]),[gain,i,end]=tests[0];
+ put('advice',gain<1e-8?t('No single increase helps at this horizon. Check for multiple closed gates, exhausted inputs or conditions already at 100%.','Tăng riêng từng điều kiện chưa cải thiện kết quả. Kiểm tra các khâu bị chặn, đầu vào hoặc mức trần 100%.'):t('Largest gain tested at month '+m+' · ','Mức tăng lớn nhất thử được ở tháng '+m+' · ')+labels()[i]+' '+p[i]+'% → '+end+'%: +'+gain.toFixed(2)+t(' percentage points. Each test raises one condition by up to 10 points from month 0, with all others fixed. Costs are excluded.',' điểm phần trăm. Mỗi lần thử tăng một điều kiện tối đa 10 điểm từ tháng 0, giữ nguyên các yếu tố khác. Chưa xét chi phí.'));
+}
+function stop(){clearInterval(clock);clock=null}
+function choose(n){stop();choice=n;p=presets[n].slice();drawUI()}
+$('scenario').onchange=e=>choose(e.target.selectedIndex);
+$('lang').onclick=()=>{v=!v;drawUI()};
+$('equal').onclick=()=>{p=[...reference.slice(0,5),...p.slice(5)];choice=presets.length;render()};
+$('reset').onclick=()=>{$('time').value=18;$('mode').selectedIndex=0;choose(0)};
+$('time').oninput=()=>{stop();render()};$('mode').onchange=render;
+$('play').onclick=()=>{if(clock)stop();else{if(+$('time').value===24)$('time').value=0;clock=setInterval(()=>{$('time').value=+$('time').value+1;if(+$('time').value===24)stop();render()},480)}render()};
+$('csv').onclick=()=>{
+ const rows=['network,month,retention_pct,sharing_pct,challenge_pct,authority_pct,fallback_pct,input,loss_pct,stock,gained,lost,detected,heard,authorised,switched'];
+ compare(p).forEach((g,k)=>g.forEach(r=>rows.push([k?'reference':'scenario',r.m,...(k?[...reference.slice(0,5),...p.slice(5)]:p),r.c,r.gained,r.lost,...r.stages].join(','))));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='sovereignty-simulation.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+window.onresize=render;choose(0);
+
+</script></html>
