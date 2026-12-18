@@ -1,2 +1,40 @@
-# ai-sovereignty-lab
-Who can change course? Explore AI sovereignty and collective learning capacity in two simulated hospital networks. Interactive companion to the AI &amp; Society paper.
+# AI Sovereignty Lab
+
+**Who can change course when an AI system starts missing urgent referrals?** Two hospital networks have the same opportunities to learn. Change how they preserve evidence, share methods, hear objections and act on them. Follow a hypothetical incident from detection to a safe switch.
+
+Download [index.html](https://github.com/kimphuctran/ai-sovereignty-lab/raw/refs/heads/master/index.html) and open it in a browser. The simulation runs offline in English and Vietnamese. No installation, data collection or external libraries are required.
+
+## Try three experiments
+
+1. Select **Retention and sharing only** at month 18. Both networks start with four usable procedures, receive four opportunities per month and lose 5% of their capability each month. Increasing retention and sharing from 50% each to 80% and 85% raises the expected stock from 13.6 to 34.4 procedures. With the same governance, the simulated chance of a safe switch within 30 days rises from 20.1% to 27.9%.
+2. Select **Authority without a fallback**. Detection remains high, but the network has no way to carry out an approved switch. Raise the fallback slider and watch the final stage.
+3. Select **Fallback without authority**. A working alternative cannot be activated. Restore decision authority, then reduce protection for challenges. Which step now limits action?
+
+The chart evaluates a fresh incident at each month. Export CSV to compare both trajectories across months 0–24. Stage columns give cumulative probabilities on a 0–1 scale.
+
+## Model and interpretation
+
+The capability balance in Equation (2) and the procurement scenarios in Section 4.2 of the [paper](https://arxiv.org/abs/2606.00729) motivate this teaching model. All numerical assumptions, the referral incident and the probability model are illustrative extensions. The results are synthetic and have no clinical or policy calibration.
+
+With percentages converted to fractions, the monthly update is
+
+    C(t+1) = (1 − loss) C(t) + opportunities × retention × sharing
+    P(detection) = 1 − exp(−C(t)/12)
+    P(safe switch) = P(detection) × voice × authority × fallback
+
+C is an expected count. Detection assumes Poisson coverage with mean C/12. Each subsequent factor is conditional on reaching that stage. The scale of 12, the 30-day window and the requirement that every gate must pass are modelling choices. Alternative routes to correction could change the conclusions. The default coordinated profile changes several factors at once.
+
+## Reproduce
+
+Edit model.js for equations, ui.js for scenarios or template.html for layout. From this directory run:
+
+    python3 build.py
+    node test.js
+
+The build embeds both scripts in index.html. The tests cover the closed form, identical profiles, blocked stages and 128 boundary combinations.
+
+## Reference
+
+Kim Phuc Tran. [Who Can Change Course? An Integrative Review of AI Sovereignty and Collective Learning Capacity](https://arxiv.org/abs/2606.00729). *AI & Society*, in press.
+
+[Research website](https://sites.google.com/view/kim-phuc-tran)
