@@ -2,6 +2,16 @@
 
 **Who can change course when an AI system starts missing urgent referrals?** Two hospital networks have the same opportunities to learn. Change how they preserve evidence, share methods, hear objections and act on them. Follow a hypothetical incident from detection to a safe switch.
 
+**[Run the simulation](https://kimphuctran.github.io/ai-sovereignty-lab/)** · [Read the paper](https://arxiv.org/abs/2606.00729)
+
+[![AI Sovereignty Lab showing the coordinated learning scenario at month 18, capability trajectories and four stages of action](assets/ai-sovereignty-lab.jpg)](https://kimphuctran.github.io/ai-sovereignty-lab/)
+
+**Reading the dashboard.** The solid teal curve tracks procedures the network can reuse. The dashed amber curve tracks the reference. Move the month slider to choose when the incident occurs. The bars below show how many of 100 incidents would reach each stage. In the example above, the network detects 94.3 cases and safely switches in 64.9. The gap shows where evidence fails to translate into action.
+
+The 44.8 percentage point advantage in this screenshot combines changes to learning, governance and fallback readiness. The first experiment below isolates retention and sharing.
+
+## Offline use
+
 Download [index.html](https://github.com/kimphuctran/ai-sovereignty-lab/raw/refs/heads/master/index.html) and open it in a browser. The simulation runs offline in English and Vietnamese. No installation, data collection or external libraries are required.
 
 ## Try three experiments
@@ -26,7 +36,7 @@ C is an expected count. Detection assumes Poisson coverage with mean C/12. Each 
 
 ## Reproduce
 
-Edit model.js for equations, ui.js for scenarios or template.html for layout. From this directory run:
+Edit model.js for equations, ui.js for scenarios or template.html for layout. Run these commands from this directory.
 
     python3 build.py
     node test.js
