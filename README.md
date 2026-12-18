@@ -48,3 +48,13 @@ The build embeds both scripts in index.html. The tests cover the closed form, id
 Kim Phuc Tran. [Who Can Change Course? An Integrative Review of AI Sovereignty and Collective Learning Capacity](https://arxiv.org/abs/2606.00729). *AI & Society*, in press.
 
 [Research website](https://sites.google.com/view/kim-phuc-tran)
+
+## AI sovereignty · A proposition for empirical testing
+
+**AI sovereignty = information flow + entropy control + incentive alignment**
+
+[Equation (1), Section 6.1](https://arxiv.org/abs/2606.00729) describes how institutions learn collectively. Evidence must reach the people who can use it (*information flow*). Teams must preserve what they learn across staff changes (*entropy control*). Institutions must give people reasons to share findings, challenge decisions and correct errors (*incentive alignment*).
+
+The plus signs connect complementary mechanisms. They imply neither a numerical score nor that strength in one area can compensate for a missing decision right.
+
+**What would count as evidence?** Compare hospital networks with similar resources, authority and fallback options. Do those that circulate incident reports, retain procedures through staff turnover and reward justified challenges complete safe corrections more often within 30 days? Independent incident records could test this prediction. The simulation illustrates the mechanism and leaves empirical validation open.
