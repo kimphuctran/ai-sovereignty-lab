@@ -90,7 +90,11 @@ function number(x,digits){
  return x.toLocaleString(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits});
 }
 const suffix=()=>lang==='fr'?' %':'%';
-setLanguage('en');
+const languageKey='kpt-lab-language';
+let requestedLanguage,preferredLanguage;
+try{requestedLanguage=new URLSearchParams(location.search).get('lang')}catch{}
+try{preferredLanguage=localStorage.getItem(languageKey)}catch{}
+setLanguage([requestedLanguage,preferredLanguage,'en'].find(code=>languages.includes(code)));
 const presets=[[80,85,90,90,85,4,5],[80,85,90,95,0,4,5],[80,85,90,0,95,4,5],[85,15,90,90,85,4,5],[80,85,0,90,85,4,5],[80,85,65,70,65,4,5],reference];
 const pct=x=>fmt(100*x)+suffix(),fmt=x=>number(x,1),put=(id,val)=>$(id).textContent=val;
 function labels(){return copy.labels}
@@ -152,7 +156,16 @@ function render(){
 function stop(){clearInterval(clock);clock=null}
 function choose(n){stop();choice=n;p=presets[n].slice();drawUI()}
 $('scenario').onchange=e=>choose(e.target.selectedIndex);
-$('lang').onchange=e=>{setLanguage(e.target.value);drawUI()};
+$('lang').onchange=e=>{
+ setLanguage(e.target.value);
+ try{localStorage.setItem(languageKey,lang)}catch{}
+ try{
+  const url=new URL(location.href);
+  url.searchParams.set('lang',lang);
+  history.replaceState(history.state,'',url);
+ }catch{}
+ drawUI();
+};
 $('equal').onclick=()=>{p=[...reference.slice(0,5),...p.slice(5)];choice=presets.length;render()};
 $('reset').onclick=()=>{$('time').value=18;$('mode').selectedIndex=0;choose(0)};
 $('time').oninput=()=>{stop();render()};$('mode').onchange=render;
