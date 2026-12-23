@@ -58,11 +58,9 @@ function number(x,digits){
  return x.toLocaleString(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits});
 }
 const suffix=()=>lang==='fr'?' %':'%';
-const languageKey='kpt-lab-language';
-let requestedLanguage,preferredLanguage;
+let requestedLanguage;
 try{requestedLanguage=new URLSearchParams(location.search).get('lang')}catch{}
-try{preferredLanguage=localStorage.getItem(languageKey)}catch{}
-setLanguage([requestedLanguage,preferredLanguage,'en'].find(code=>languages.includes(code)));
+setLanguage(languages.includes(requestedLanguage)?requestedLanguage:'en');
 const presets=[[80,85,90,90,85,4,5],[80,85,90,95,0,4,5],[80,85,90,0,95,4,5],[85,15,90,90,85,4,5],[80,85,0,90,85,4,5],[80,85,65,70,65,4,5],reference];
 const pct=x=>fmt(100*x)+suffix(),fmt=x=>number(x,1),put=(id,val)=>$(id).textContent=val;
 function labels(){return copy.labels}
@@ -126,7 +124,6 @@ function choose(n){stop();choice=n;p=presets[n].slice();drawUI()}
 $('scenario').onchange=e=>choose(e.target.selectedIndex);
 $('lang').onchange=e=>{
  setLanguage(e.target.value);
- try{localStorage.setItem(languageKey,lang)}catch{}
  try{
   const url=new URL(location.href);
   url.searchParams.set('lang',lang);

@@ -4,7 +4,7 @@
 @media(max-width:850px){.grid{grid-template-columns:1fr}#controls,#common{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#scenarioNote{min-height:0}.panel{padding:16px}.intro{margin:18px 0}.intro p{font-size:14px}.stage{grid-template-columns:115px 1fr 51px;gap:6px}.metrics>div+div{padding-left:8px}.metrics{gap:5px}.metrics small{font-size:11px}.row{flex-wrap:wrap}header b{font-size:15px}}@media(max-width:460px){#controls,#common{grid-template-columns:1fr}label{margin-top:10px}.num{font-size:24px}button,select{font-size:12px;padding:8px}h2{font-size:17px}.stage{font-size:12px}.metrics>div{min-width:0}}@media print{body{background:white}.grid{display:block}.panel{break-inside:avoid;margin-bottom:12px}button{display:none}.hero{print-color-adjust:exact}input{display:none}}
 header{flex-wrap:wrap}.row{flex-wrap:wrap}.metrics small,.stage span{overflow-wrap:anywhere}select{max-width:100%}@media(max-width:540px){.actions{width:100%}#lang{flex:1}.num{font-size:clamp(18px,5.7vw,25px)}.pair{gap:6px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<header><b>AI Sovereignty Lab</b><div class="actions"><select id="lang" aria-label="Language" autocomplete="off"><option lang="en" value="en" selected>English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select><button id="csv">↓ CSV</button></div></header>
+<header><b>AI Sovereignty Lab</b><div class="actions"><select id="lang" aria-label="Language" autocomplete="off"><option lang="en" value="en" selected>English</option><option lang="fr" value="fr">Français</option><option lang="nl" value="nl">Nederlands</option><option lang="vi" value="vi">Tiếng Việt</option></select><button id="csv">↓ CSV</button></div></header>
 <main><div class="intro"><div class="eyebrow" id="kicker"></div><h1 id="question"></h1><p id="lead"></p></div>
 <div class="grid"><aside class="panel"><div class="row"><h2 id="conditions"></h2><button id="reset">↺</button></div><select id="scenario" aria-label="Scenario"></select><p class="sub" id="scenarioNote"></p><div id="controls"></div><hr><div class="eyebrow" id="commonTitle"></div><div id="common"></div><hr><button id="equal"></button></aside>
 <div class="right"><section class="panel hero"><div class="eyebrow" id="result"></div><div id="metrics" class="metrics" aria-live="polite"></div><p id="lesson"></p></section>
@@ -90,11 +90,9 @@ function number(x,digits){
  return x.toLocaleString(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits});
 }
 const suffix=()=>lang==='fr'?' %':'%';
-const languageKey='kpt-lab-language';
-let requestedLanguage,preferredLanguage;
+let requestedLanguage;
 try{requestedLanguage=new URLSearchParams(location.search).get('lang')}catch{}
-try{preferredLanguage=localStorage.getItem(languageKey)}catch{}
-setLanguage([requestedLanguage,preferredLanguage,'en'].find(code=>languages.includes(code)));
+setLanguage(languages.includes(requestedLanguage)?requestedLanguage:'en');
 const presets=[[80,85,90,90,85,4,5],[80,85,90,95,0,4,5],[80,85,90,0,95,4,5],[85,15,90,90,85,4,5],[80,85,0,90,85,4,5],[80,85,65,70,65,4,5],reference];
 const pct=x=>fmt(100*x)+suffix(),fmt=x=>number(x,1),put=(id,val)=>$(id).textContent=val;
 function labels(){return copy.labels}
@@ -158,7 +156,6 @@ function choose(n){stop();choice=n;p=presets[n].slice();drawUI()}
 $('scenario').onchange=e=>choose(e.target.selectedIndex);
 $('lang').onchange=e=>{
  setLanguage(e.target.value);
- try{localStorage.setItem(languageKey,lang)}catch{}
  try{
   const url=new URL(location.href);
   url.searchParams.set('lang',lang);

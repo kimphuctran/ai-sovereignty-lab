@@ -12,7 +12,7 @@ The 44.8 percentage point advantage in this screenshot combines changes to learn
 
 ## Offline use
 
-Download [index.html](https://github.com/kimphuctran/ai-sovereignty-lab/raw/refs/heads/master/index.html) and open it in a browser. English is the default. The lab remembers your language in this browser when local storage is available. You can also open a specific language with `?lang=en`, `?lang=fr`, `?lang=vi` or `?lang=nl`. Use the language menu to switch between English, Français, Tiếng Việt and Nederlands at any time. The scenario, sliders, chart and month stay in place. The same four languages work offline. CSV column names remain in English for reproducibility. No installation, data collection or external libraries are required.
+Download [index.html](https://github.com/kimphuctran/ai-sovereignty-lab/raw/refs/heads/master/index.html) and open it in a browser. The standard link always opens in English. Use the menu to switch between English, Français, Nederlands and Tiếng Việt. To share a particular language, use `?lang=en`, `?lang=fr`, `?lang=nl` or `?lang=vi`. The scenario, sliders, chart and month stay in place. The same four languages work offline. CSV column names remain in English for reproducibility. No installation, data collection or external libraries are required.
 
 ## Try three experiments
 
