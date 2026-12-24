@@ -1,5 +1,7 @@
 # AI Sovereignty Lab
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 **Who can change course when an AI system starts missing urgent referrals?** Two hospital networks have the same opportunities to learn. Change how they preserve evidence, share methods, hear objections and act on them. Follow a hypothetical incident from detection to a safe switch.
 
 **[Run the simulation](https://kimphuctran.github.io/ai-sovereignty-lab/)** · [Read the paper](https://arxiv.org/abs/2606.00729)
